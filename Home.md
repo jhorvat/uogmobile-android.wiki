@@ -54,7 +54,7 @@ AutoValue is a new project from Google that recently hit release candidate statu
 
 Here you can see [Schedule.java](https://github.com/jhorvat/uogmobile-android/blob/master/app/src/main/java/ca/uoguelph/socs/uog_mobile/data/web_advisor/models/Schedule.java), an example of the abstract classes AutoValue expects. Our properties are defined as methods in the class, rather than variables. This also has the benefit of making all the concrete implementations immutable which is more and more being considered best practice. The ```implements Parcelable``` ensures that the Parceling extension is used as the with the ```typeAdapterFactory``` method for the GSON generation.
 
-```
+```java
 @AutoValue public abstract class Schedule implements Parcelable {
     @ParcelAdapter(CourseArrayListTypeAdapter.class) public abstract ArrayList<Course> courses();
 
