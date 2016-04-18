@@ -52,6 +52,24 @@ RxJava when combined with RxAndroid becomes super powerful for networking operat
 ##[AutoValue](https://github.com/google/auto)
 AutoValue is a new project from Google that recently hit release candidate status that attempts to ease the pain of writing POJO model objects. This can be especially tedious with data models like JSON that allow for nested objects which end up each needing a corresponding data class. Even for the small amount of data this app is pulling as of this writing there are 5 different model classes. AutoValue allows you to write to your models as abstract classes and then auto-generates concrete implementations of these classes with equals, hashCode, etc auto-generated. This however is not the true power of the library. The main advantage is that this generation is extensible so the model's also have their GSON type adapters and [Parcelable](https://developer.android.com/reference/android/os/Parcelable.html) methods auto-generated through community extensions. 
 
+Here you can see [Schedule.java](https://github.com/jhorvat/uogmobile-android/blob/master/app/src/main/java/ca/uoguelph/socs/uog_mobile/data/web_advisor/models/Schedule.java), an example of the abstract classes AutoValue expects. Our properties are defined as methods in the class, rather than variables. This also has the benefit of making all the concrete implementations immutable which is more and more being considered best practice. The ```implements Parcelable``` ensures that the Parceling extension is used as the with the ```typeAdapterFactory``` method for the GSON generation.
+
+```
+@AutoValue public abstract class Schedule implements Parcelable {
+    @ParcelAdapter(CourseArrayListTypeAdapter.class) public abstract ArrayList<Course> courses();
+
+    public abstract String term();
+
+    public static Schedule create(ArrayList<Course> courses, String term) {
+        return new AutoValue_Schedule(courses, term);
+    }
+
+    public static TypeAdapterFactory typeAdapterFactory() {
+        return AutoValue_Schedule.typeAdapterFactory();
+    }
+}
+```
+
 ##Other Libraries
 Alright so that's the major libraries that greatly affect the project's structure but that's not all that this project is using. The other libraries that future developers should be aware of are:
 - [RetroLambda](https://github.com/orfjackal/retrolambda)
