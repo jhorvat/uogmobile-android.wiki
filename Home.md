@@ -49,9 +49,11 @@ public class WebAdvisorActivity extends BaseActivity implements HasComponent {
 
 RxJava when combined with RxAndroid becomes super powerful for networking operations because of RxAndroid thread tools. Every Android developer knows that you can't make network calls on the main thread, so RxAndroid gives you easy threading functions to make you Rx Observables run outside the main thread. For understanding the Rx paradigm more I'd recommend [Grokking RxJava](http://blog.danlew.net/2014/09/15/grokking-rxjava-part-1/) and [this little post](https://joluet.github.io/blog/2014/07/07/rxjava-retrofit/) that shows RxJava's networking power.
 
+##[AutoValue](https://github.com/google/auto)
+AutoValue is a new project from Google that recently hit release candidate status that attempts to ease the pain of writing POJO model objects. This can be especially tedious with data models like JSON that allow for nested objects which end up each needing a corresponding data class. Even for the small amount of data this app is pulling as of this writing there are 5 different model classes. AutoValue allows you to write to your models as abstract classes and then auto-generates concrete implementations of these classes with equals, hashCode, etc auto-generated. This however is not the true power of the library. The main advantage is that this generation is extensible so the model's also have their GSON type adapters and [Parcelable](https://developer.android.com/reference/android/os/Parcelable.html) methods auto-generated through community extensions. 
+
 ##Other Libraries
 Alright so that's the major libraries that greatly affect the project's structure but that's not all that this project is using. The other libraries that future developers should be aware of are:
 - [RetroLambda](https://github.com/orfjackal/retrolambda)
 - [Retrofit](https://github.com/square/retrofit) + [OkHTTP](https://github.com/square/okhttp)
 - [Butterknife](https://jakewharton.github.io/butterknife/)
-- [AutoParcelGson](https://github.com/evant/auto-parcel-gson) + [GSON](https://github.com/google/gson)
